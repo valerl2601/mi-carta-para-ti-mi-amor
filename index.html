@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Luz en la oscuridad</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+  --night: #080f29;
+  --blue: #101d40;
+  --gold: #d9b875;
+  --cream: #fff7e9;
+  --soft-gold: #f3dca7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  background-image:
+    linear-gradient(
+      rgba(5, 10, 30, 0.35),
+      rgba(5, 10, 30, 0.55)
+    ),
+    url("fondo.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+/* FONDO ESTRELLADO */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: #fff4d4;
+  border-radius: 50%;
+  animation: twinkle var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, #fff, transparent);
+  transform: rotate(-35deg);
+  opacity: 0;
+  animation: shooting 7s linear infinite;
+}
+
+@keyframes shooting {
+  0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+  5% { opacity: 1; }
+  15% { opacity: 0; transform: translate(-180px,180px) rotate(-35deg); }
+  100% { opacity: 0; }
+}
+
+/* PANTALLA PRINCIPAL */
+main {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+  padding: clamp(38px, 8vh, 78px) 20px 175px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 6vw, 57px);
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  color: #f5e6bd;
+  max-width: 850px;
+}
+
+.subtitle {
+  color: #c9c8d3;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+/* SOBRE Y PAPEL QUE SALE */
+.scene {
+  position: relative;
+  width: min(340px, 86vw);
+  height: 285px;
+  perspective: 1200px;
+  margin: 48px auto 18px;
+  isolation: isolate;
+}
+
+.envelope {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 205px;
+  background: linear-gradient(145deg, #30446d, #1b2b50 70%);
+  border: 1px solid #bd9c62;
+  border-radius: 5px;
+  box-shadow: 0 18px 48px #0009;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(145deg, #263a63, #172747);
+  clip-path: polygon(0 0, 50% 54%, 100% 0);
+  border-radius: 4px 4px 0 0;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(135deg, #3a507b, #263a63);
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  border-radius: 0 0 4px 4px;
+  pointer-events: none;
+}
+
+.flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 112px;
+  z-index: 5;
+  background: linear-gradient(160deg, #405782, #26395f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0%;
+  transform: rotateX(0deg);
+  transition: transform 900ms cubic-bezier(.2,.75,.25,1), z-index 0s 450ms;
+  backface-visibility: visible;
+}
+
+.seal {
+  position: absolute;
+  z-index: 7;
+  top: 76px;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 4px 5px #0007);
+  transition: opacity 350ms ease, transform 450ms ease;
+}
+
+.seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 5px #0007);
+}
+
+.letter-insert {
+  position: absolute;
+  left: 7%;
+  bottom: 13px;
+  width: 86%;
+  height: 190px;
+  z-index: 2;
+  transform: translateY(0);
+  transition:
+    transform 1250ms cubic-bezier(.16,.8,.25,1) 450ms,
+    z-index 0s 450ms;
+  pointer-events: none;
+}
+
+.insert-paper {
+  width: 100%;
+  height: 100%;
+  padding: 24px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 20% 15%, #fffdf6, transparent 55%),
+    linear-gradient(135deg, #fffaf0, #f0e2c9);
+  border: 1px solid #d9c49e;
+  box-shadow: 0 5px 18px #0003;
+  color: #6b5445;
+  font-family: 'Great Vibes', cursive;
+  font-size: 27px;
+  text-align: center;
+}
+
+.scene.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+  transition: transform 900ms cubic-bezier(.2,.75,.25,1), z-index 0s;
+}
+
+.scene.open .seal {
+  opacity: 0;
+  transform: translateX(-50%) scale(.7);
+}
+
+.scene.open .letter-insert {
+  z-index: 6;
+  transform: translateY(-120px);
+  transition:
+    transform 1250ms cubic-bezier(.16,.8,.25,1) 450ms,
+    z-index 0s 450ms;
+}
+
+/* BOTÓN */
+
+.open-button {
+  border: 1px solid var(--gold);
+  background: #ffffff08;
+  color: var(--soft-gold);
+  padding: 14px 34px;
+  border-radius: 40px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-button:hover {
+  background: #d9b87520;
+  box-shadow: 0 0 25px #d9b87530;
+  transform: translateY(-3px);
+}
+
+.open-button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+/* VELITAS */
+
+.candles {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 135px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.candle {
+  position: relative;
+  width: 23px;
+  height: 67px;
+  background: linear-gradient(90deg, #a88b61, #f6e6c5, #c8a775);
+  border-radius: 3px 3px 5px 5px;
+  box-shadow: 0 0 30px #e4b86a25;
+}
+
+.candle:nth-child(2) { height: 85px; }
+.candle:nth-child(3) { height: 55px; }
+.candle:nth-child(4) { height: 76px; }
+.candle:nth-child(5) { height: 62px; }
+
+.flame {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 13px;
+  height: 23px;
+  background: radial-gradient(ellipse at 50% 70%, #fff5bc, #ffca60 50%, #f58b32);
+  border-radius: 50% 50% 45% 45%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 9px #ffbc55);
+  transform-origin: bottom center;
+  animation: flicker .7s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) rotate(-5deg) scaleY(.9); }
+  100% { transform: translateX(-50%) rotate(5deg) scaleY(1.12); }
+}
+
+.candle::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #fff1d5;
+  border-radius: 50%;
+}
+
+/* CARTA COMPLETA */
+
+.letter-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #050b1ceF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .8s, visibility .8s;
+  overflow-y: auto;
+}
+
+.letter-screen.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.paper {
+  width: min(570px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: clamp(28px, 6vw, 60px);
+  background:
+    radial-gradient(ellipse at top right, #f0e3c8, transparent 45%),
+    #fff9ed;
+  color: #514337;
+  border: 1px solid #d8bd8d;
+  box-shadow: 0 20px 90px #0009;
+  position: relative;
+  transform: translateY(40px);
+  transition: transform .8s;
+}
+
+.visible .paper {
+  transform: translateY(0);
+}
+
+.paper::before {
+  content: "✦";
+  position: absolute;
+  top: 17px;
+  right: 22px;
+  color: #b18b4c;
+  font-size: 23px;
+}
+
+.paper .date {
+  text-align: right;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9e825b;
+  margin-bottom: 35px;
+}
+
+.paper h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 43px;
+  font-weight: 400;
+  text-align: center;
+  color: #9c7950;
+  margin-bottom: 30px;
+}
+
+.paper .message {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  text-align: right;
+  margin-top: 35px;
+  color: #9c7950;
+}
+
+.close-button {
+  display: block;
+  margin: 30px auto 0;
+  border: 1px solid #b99b6b;
+  background: transparent;
+  padding: 11px 25px;
+  color: #7e6545;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+/* CONTROL DE MÚSICA */
+
+.music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  border: 1px solid #d9b87570;
+  background: #101d40aa;
+  color: var(--soft-gold);
+  border-radius: 30px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+footer {
+  position: fixed;
+  bottom: 145px;
+  width: 100%;
+  text-align: center;
+  color: #b6b3c4;
+  font-size: 9px;
+  letter-spacing: 2px;
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  main { padding: 35px 16px 145px; }
+  .eyebrow { letter-spacing: 2.5px; font-size: 9px; }
+  h1 { font-size: clamp(31px, 9vw, 43px); }
+  .subtitle { margin-bottom: 10px; font-size: 10px; }
+  .scene { height: 260px; margin-top: 42px; }
+  .envelope { height: 190px; }
+  .letter-insert { height: 175px; }
+  .scene.open .letter-insert { transform: translateY(-110px); }
+  .candles { height: 105px; }
+  .candle { transform: scale(.8); transform-origin: bottom; }
+  footer { bottom: 112px; }
+  .paper .message { font-size: 17px; }
+  .letter-screen { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="music" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" id="musicButton" onclick="toggleMusic()">
+  ♫ Música: OFF
+</button>
+
+<main>
+
+  <p class="eyebrow">7 de diciembre, nuestro día especial</p>
+
+  <h1>Una luz en la oscuridad</h1>
+  
+
+  <div class="scene" id="scene">
+    <div class="letter-insert">
+      <div class="insert-paper">Hecho con amor y cariño</div>
+    </div>
+
+    <div class="envelope" id="envelope" aria-label="Sobre de la carta">
+      <div class="flap"></div>
+     <div class="seal">
+  <img src="mi-sello.png" alt="Sello de la carta">
+</div>
+    </div>
+  </div>
+
+  <button class="open-button" id="openButton" onclick="openLetter()">
+    Abrir la carta
+  </button>
+
+  <p style="margin-top:22px; color:#aaa9b7; font-size:10px; letter-spacing:1px;">
+  </p>
+
+</main>
+
+
+<!-- VELITAS -->
+
+<div class="candles">
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+  <div class="candle"><div class="flame"></div></div>
+</div>
+
+<!-- CARTA -->
+
+<section class="letter-screen" id="letterScreen">
+
+  <div class="paper">
+
+    <p class="date">7 · diciembre · 2026</p>
+
+    <h2>Para tí, mi niño...</h2>
+
+    <div class="message" id="message">
+Hay días en los que no sabes si vas a poder seguir adelante, en donde sientes que todo se acabo
+Y a veces en esos días, aparece alguien que no pensaste que llegara a tu vida
+Que tal vez aparecio de la manera más de la nada.
+
+Quien diria que si no hubiera entrado a esa clase nunca te hubiera conocido?
+Estoy muy agradecida que lo hice, y lo estare toda la vida, porque sin ello, tal vez nunca te hubiera conocido
+
+Gracias, porque te volviste la persona más especial en mi vida, por ser alguien que puedo confiar, que puedo ser yo y que nunca me voy a senti juzgada
+gracias por ser tu, porque eres alguien muy paciente, empatico, y bello, porque lo eres tanto por fuera como por dentro jsjsjs
+
+Pasamos cosas, pasamos por problemas, que sabemos que van a pasar, estuvimos de no poder celebrar estos cinco meses, pero agradezco que igual te hubieras arriesgado a intentarlo
+No te prometo una vida sin problemas, porque sabemos lo que nos enfrentamos, pero si te puedo prometer alguien que siempre va a estar a tu lado pase lo que pase
+
+Le agradezco a Dios por haberte mantenido en mi vida por todos estos cinco meses.
+
+Mi niño nunca olvides lo que especial que eres para mi, lo gran hombre que eres, y nunca dejes de ser la buena y bonita persona que eres pase lo que pase
+Te amo, felices 5 meses juntos
+
+TE AMO TE AMO TE AMOOOOOO ♡
+    </div>
+
+    <div class="signature">
+      Con mucho cariño, Valery
+    </div>
+
+    <button class="close-button" onclick="closeLetter()">
+      CERRAR CARTA
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+
+// GENERAR ESTRELLAS
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+
+  const size = Math.random() * 3 + 1;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.setProperty("--duration", (2 + Math.random() * 4) + "s");
+  star.style.setProperty("--delay", Math.random() * 4 + "s");
+
+  stars.appendChild(star);
+}
+
+// ESTRELLAS FUGACES
+
+for (let i = 0; i < 3; i++) {
+  const shooting = document.createElement("div");
+  shooting.className = "shooting-star";
+  shooting.style.top = (10 + Math.random() * 45) + "%";
+  shooting.style.left = (50 + Math.random() * 40) + "%";
+  shooting.style.animationDelay = (i * 4) + "s";
+
+  stars.appendChild(shooting);
+}
+
+// MÚSICA
+
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicButton.textContent = "♫ Música: ON";
+    } catch (error) {
+      musicButton.textContent = "♫ No se pudo reproducir";
+    }
+  } else {
+    music.pause();
+    musicButton.textContent = "♫ Música: OFF";
+  }
+}
+
+// ABRIR CARTA
+let opened = false;
+
+function openLetter() {
+  if (opened) return;
+  opened = true;
+
+  const scene = document.getElementById("scene");
+  const openButton = document.getElementById("openButton");
+  const letterScreen = document.getElementById("letterScreen");
+
+  scene.classList.add("open");
+  openButton.disabled = true;
+
+  // La música comienza después de la interacción del usuario.
+  if (music.paused) {
+    music.play().then(() => {
+      musicButton.textContent = "♫ Música: ON";
+    }).catch(() => {
+      musicButton.textContent = "♫ Activar música";
+    });
+  }
+
+  // Dejamos que el papel termine de salir antes de mostrar la carta completa.
+  window.setTimeout(() => {
+    letterScreen.classList.add("visible");
+  }, 1850);
+}
+
+// CERRAR CARTA
+
+function closeLetter() {
+  document.getElementById("letterScreen").classList.remove("visible");
+}
+
+</script>
+
+</body>
+</html>
+
